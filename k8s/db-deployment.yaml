@@ -4,6 +4,8 @@ metadata:
   name: db
 spec:
   replicas: 1
+  strategy:
+    type: Recreate          # Stopt eerst de oude database voordat de nieuwe start
   selector:
     matchLabels:
       app: db
@@ -17,10 +19,26 @@ spec:
           image: postgres:16
           env:
             - name: POSTGRES_USER
-              value: "gebruiker"
-            - name: POSTGRES_PASSWORD
-              value: "wachtwoord"
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: POSTGRES_USER
             - name: POSTGRES_DB
-              value: "storingen"
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: POSTGRES_DB
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: POSTGRES_PASSWORD
           ports:
             - containerPort: 5432
+          volumeMounts:
+            - name: db-data
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: db-data
+          persistentVolumeClaim:
+            claimName: db-data

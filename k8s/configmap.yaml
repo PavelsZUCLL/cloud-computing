@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  APP_TITEL: "Storingsmelder"
+  POSTGRES_DB: "storingen"
+  POSTGRES_USER: "gebruiker"
+  DB_HOST: "db"
