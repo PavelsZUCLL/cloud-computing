@@ -19,3 +19,7 @@ spec:
           image: ghcr.io/pavelszucll/storingsmelder:1.1
           ports:
             - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              value: "postgresql://gebruiker:wachtwoord@db:5432/storingen"
+              
