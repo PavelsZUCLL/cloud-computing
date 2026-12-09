@@ -9,7 +9,7 @@ kubectl get pods -n proef
 kubectl get services -n proef
 kubectl get deployments -n proef
 
-kubectl port-forward service/<naam-van-app-service> 8000:8000 -n proef
+kubectl port-forward service/storingsmelder 8000:8000 -n proef
 
 curl http://localhost:8000/health
 
